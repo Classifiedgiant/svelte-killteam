@@ -1,5 +1,6 @@
 <script lang="ts">
   import { T, useTask } from '@threlte/core'
+  import { OrbitControls } from '@threlte/extras'
   import { Spring } from 'svelte/motion'
   import type { Group } from 'three'
 	import type { GameState } from './GameState.svelte';
@@ -20,7 +21,9 @@
   oncreate={(ref: any) => {
     ref.lookAt(0, 1, 0)
   }}
-/>
+>
+  <OrbitControls/>
+</T.PerspectiveCamera>
 
 <T.AmbientLight intensity={0.6} />
 <T.DirectionalLight position={[0, 10, 10]} />
