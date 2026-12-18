@@ -20,7 +20,7 @@ export class Operator {
     save: number | null = null;
     wounds: number | null = null;
     keywords: number[] = [];
-    model?: string;
+    model?: Group;
 }
 
 // Level

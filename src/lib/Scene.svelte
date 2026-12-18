@@ -1,6 +1,10 @@
-<script>
+<script lang="ts">
   import { T, useTask } from '@threlte/core'
   import { Spring } from 'svelte/motion'
+  import type { Group } from 'three'
+	import type { GameState } from './GameState.svelte';
+
+  let { level, army1, army2 }: { level?: Group, army1: GameState.Operator, army2: GameState.Operator} = $props()
 
   const scale = new Spring(1)
 
@@ -13,24 +17,22 @@
 <T.PerspectiveCamera
   makeDefault
   position={[10, 10, 10]}
-  oncreate={(ref) => {
+  oncreate={(ref: any) => {
     ref.lookAt(0, 1, 0)
   }}
 />
 
+<T.AmbientLight intensity={0.6} />
 <T.DirectionalLight position={[0, 10, 10]} />
 
-<T.Mesh
-  rotation.y={rotation}
-  position.y={1}
-  scale={scale.current}
-  onpointerenter={() => {
-    scale.target = 1.5
-  }}
-  onpointerleave={() => {
-    scale.target = 1
-  }}
->
-  <T.BoxGeometry args={[1, 2, 1]} />
-  <T.MeshStandardMaterial color="hotpink" />
-</T.Mesh>
+{#if level}
+  <T is={level} />
+{/if}
+
+{#each army1 as op}
+  <T is={op?.model} />
+{/each}
+
+{#each army2 as op}
+  <T is={op?.model} />
+{/each}
