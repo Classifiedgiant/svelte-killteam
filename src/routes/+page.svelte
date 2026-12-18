@@ -26,6 +26,31 @@
 
 
 {#if gameState.stateName != "StartGame"}
+
+<button type="button" onclick={async () => {
+    const url = PUBLIC_API_URL;
+    const wsUrl = url.replace(/^http/, "ws");
+    const wsConnectionUrl = wsUrl + "/game?demo=true";
+    const socket = new WebSocket(wsConnectionUrl);
+    socket.binaryType = "arraybuffer";
+
+    socket.addEventListener("open", () => {
+      console.log("WebSocket connected");
+    });
+
+    socket.addEventListener("message", (event) => {
+      handleServerMessage(event.data);
+    });
+
+    socket.addEventListener("close", () => {
+      console.log("WebSocket closed");
+    });
+
+    socket.addEventListener("error", (err) => {
+      console.error("WebSocket error:", err);
+    });
+}}>Demo</button>
+
 <button type="button" onclick={async () => {
     // TODO: make random userId for testing purposes
     // This need to be replaced with allocated userId's
