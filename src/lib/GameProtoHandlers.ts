@@ -34,7 +34,6 @@ async function loadArmy(modelName: string)
     const model = new Operator();
     model.model = gltf.scene!;
 
-
     const army = new Army();
     army.Operatives.push(model);
     return army;

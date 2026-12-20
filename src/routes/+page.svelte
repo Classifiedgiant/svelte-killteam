@@ -94,6 +94,6 @@
 }}>ConnectToGame</button>
 {:else}
 <Canvas>
-  <Scene level={gameState.level?.model} army1={gameState.army1?.Operatives} army2={gameState.army2?.Operatives}/>
+  <Scene level={gameState.level?.model} army1={gameState.army1Deployed?.Operatives} army2={gameState.army2Deployed?.Operatives}/>
 </Canvas>
 {/if}

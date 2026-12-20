@@ -4,6 +4,8 @@ export class GameState {
     level?: Level;
     army1?: Army;
     army2?: Army;
+    army1Deployed: Army = new Army();
+    army2Deployed: Army = new Army();
     stateName: string = $state("");
 }
 
